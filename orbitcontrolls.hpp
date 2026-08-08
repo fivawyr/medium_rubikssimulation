@@ -42,5 +42,4 @@ void OrbitCamera :: update(f32 dt) {
     f32 y = distance_ * sinf(pitch_);
     f32 z = distance_ * cosf(pitch_) * cosf(yaw_);
     camera_.position = {x, y, z};
-    
 }
