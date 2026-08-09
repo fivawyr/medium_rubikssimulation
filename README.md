@@ -1,5 +1,7 @@
-# RUBIX_TERM
-## Build (macOS)
+## RUBIX_TERM
+- small local rubix cube raylib project &rarr; own implementation and interpretation of [Ruwix](https://ruwix.com/online-puzzle-simulators/)
+- Saves your solved cubes if you pressed Space (scrambles the cube) and shows your activity in your profile
+### Build (macOS)
 
 ```bash
 brew install raylib cmake
@@ -10,18 +12,20 @@ cmake --build . -j
 ./rubix_term
 ```
 
-## Steuerung
+### Controls 
 
 | Taste | Aktion |
 |---|---|
 | `A` `S` `D` `F` | L - D - U - F |
 | `J` `K` `L` `Ö` | R - B - M - E |
-| `+ Shift` | jeweilige Gegenrichtung (Prime) |
-| Maus-Drag (links) / Pfeiltasten | Kamera um den Würfel orbiten |
-| Mausrad | Zoom |
-| `Leertaste` | Neuer Scramble (startet Timer) |
-| `N` | Reset auf gelösten Zustand |
-| `T` | Nächstes Theme |
-| `Shift+R` | Voriges Theme |
-| `Tab` | Profil-Panel ein/ausblenden |
+| `+ Shift` | Opposite direction|
+| Maus Drag (left) / Arrow Keys | Move the camera |
+| Mouse Wheel | Zoom |
+| `Space` | New Scramble (starts timer) |
+| `N` | Reset the cube |
+| `T` | Next Theme |
+| `Shift+R` | Prev Theme |
+| `Tab` | Profile toggle|
 
+![Screenshot](resources/screenshot.png)
+> A screenshot from the applikation 
