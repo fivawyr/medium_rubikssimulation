@@ -36,7 +36,7 @@ int main() {
     const int screenH = 860;
 
     SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE);
-    InitWindow(screenW, screenH, "RUBIX_TERM // NAKZDESIGN-STYLE CUBE SIMULATOR");
+    InitWindow(screenW, screenH, "RUBIX_TERM Simulation");
     SetTargetFPS(60);
     SetExitKey(KEY_ESCAPE);
 
@@ -69,10 +69,6 @@ int main() {
         while (moveLog.size() > MAX_LOG_LINES) moveLog.pop_front();
     };
 
-    pushLog("BIOS RUBIX (TM)  COPYRIGHT TERMINAL-CUBE 2026  RESEARCH  PORT.....3");
-    pushLog("SYSTEM READY. WUERFEL IM SOLVED-ZUSTAND.");
-    pushLog("DRUECKE [LEERTASTE] FUER SCRAMBLE, [TAB] FUER PROFIL.");
-
     while (!WindowShouldClose()) {
         float dt = GetFrameTime();
         const ThemePalettes &theme = themeMgr.Current();
@@ -103,7 +99,7 @@ int main() {
         if (InputMapper :: reset_pressed() && !anim.active) {
             cube.Reset();
             cube.ClearHistory();
-            pushLog("RESET: WUERFEL AUF SOLVED-ZUSTAND GESETZT.");
+            pushLog("RESET: Sets cube on solve state.");
             wasScrambled = false;
             timerRunning = false;
             justSolvedBanner = false;
@@ -117,7 +113,7 @@ int main() {
             if (anim.progress >= 1.0f) {
                 anim.progress = 1.0f;
                 cube.ApplyMove(anim.move);
-                pushLog("MOVE: " + MoveToString(anim.move));
+                pushLog("Move: " + MoveToString(anim.move));
                 moveCountThisSolve++;
                 anim.active = false;
                 anim.move = Move::COUNT;
@@ -127,8 +123,8 @@ int main() {
                     timerRunning = false;
                     lastSolveMs = static_cast<int64_t>((GetTime() - solveStartTime) * 1000.0);
                     progress.record_solve(lastSolveMs);
-                    pushLog("*** SOLVED *** TIME: " + FormatMs(lastSolveMs) +
-                            "MOVES: " + std::to_string(moveCountThisSolve));
+                    pushLog("*** SOLVED *** Time: " + FormatMs(lastSolveMs) +
+                            "Moves needed: " + std::to_string(moveCountThisSolve));
                     wasScrambled = false;
                     justSolvedBanner = true;
                     solvedBannerTimer = 3.0f;
@@ -153,7 +149,7 @@ int main() {
         DrawRectangle(0, 0, GetScreenWidth(), 56, theme.bg);
         DrawRectangleLines(4, 4, GetScreenWidth() - 8, 48, theme.fg);
         DrawText("RUBIX (TM)", 18, 16, 22, theme.fg);
-        DrawText(TextFormat("THEME: %s", theme.name.c_str()), 220, 20, 14, theme.fgDim);
+        DrawText(TextFormat("Theme: %s", theme.name.c_str()), 220, 20, 14, theme.fgDim);
 
         std::time_t t = std::time(nullptr);
         std::tm* tmv = std::localtime(&t);
@@ -162,9 +158,9 @@ int main() {
         int timeW = MeasureText(timeBuf, 20);
         DrawText(timeBuf, GetScreenWidth() - timeW - 24, 18, 20, theme.fg);
 
-        DrawText("SUMMARY", 420, 22, 16, theme.fgDim);
-        DrawText("FIXED", 540, 22, 16, theme.fgDim);
-        DrawText("BOOT SEQ", 640, 22, 16, theme.accent);
+        DrawText("Summary", 420, 22, 16, theme.fgDim);
+        DrawText("Fixed", 540, 22, 16, theme.fgDim);
+        DrawText("Boost Seq", 640, 22, 16, theme.accent);
         DrawText("MORE+", GetScreenWidth() - 300, 22, 16, theme.fgDim);
 
         DrawRectangleLines(4, 60, logW - 8, GetScreenHeight() - 68, theme.fgDim);
@@ -177,15 +173,15 @@ int main() {
 
         int cheatY = GetScreenHeight() - 210;
         DrawLine(10, cheatY - 8, logW - 14, cheatY - 8, theme.fgDim);
-        DrawText("STEUERUNG", 14, cheatY, 14, theme.accent);
+        DrawText("Controls", 14, cheatY, 14, theme.accent);
         const char* cheatLines[] = {
             "A S D F  = L  D  U  F",
             "J K L OE = R  B  M  E",
-            "+SHIFT   = Gegenrichtung",
-            "MAUS/PFEILE = Kamera",
-            "LEERTASTE = Scramble",
+            "+SHIFT   = Opposite Direction",
+            "Mouse/Arrow Keys = Camera",
+            "Space = Scramble",
             "N = Reset  T = Theme",
-            "TAB = Profil ein/aus"
+            "TAB = Profile toggle"
         };
         int cy = cheatY + 20;
         for (const char* l : cheatLines) {
@@ -202,10 +198,10 @@ int main() {
         EndMode3D();
         EndScissorMode();
 
-        std::string timerStr = "TIME  " + FormatMs(
+        std::string timerStr = "Time" + FormatMs(
             timerRunning ? static_cast<int64_t>((GetTime() - solveStartTime) * 1000.0) : (lastSolveMs >= 0 ? lastSolveMs : -1));
         DrawText(timerStr.c_str(), viewportX + 16, viewportY + 4, 20, timerRunning ? theme.accent : theme.fgDim);
-        std::string moveCountStr = "MOVES " + std::to_string(moveCountThisSolve);
+        std::string moveCountStr = "Moves" + std::to_string(moveCountThisSolve);
         int mcW = MeasureText(moveCountStr.c_str(), 20);
         DrawText(moveCountStr.c_str(), viewportX + viewportW - mcW - 16, viewportY + 4, 20, theme.fgDim);
 
@@ -223,43 +219,79 @@ int main() {
             int px = GetScreenWidth() - panelW;
             DrawRectangleLines(px, 60, panelW - 4, GetScreenHeight() - 68, theme.fgDim);
             int py = 80;
-            DrawText("PROFIL", px + 14, py, 18, theme.accent);
+            DrawText("Profile", px + 14, py, 18, theme.accent);
             py += 30;
 
-            DrawText(TextFormat("SOLVES HEUTE: %d", progress.solves_today()), px + 14, py, 14, theme.fg);
+            DrawText(TextFormat("Solves today: %d", progress.solves_today()), px + 14, py, 14, theme.fg);
             py += 22;
-            DrawText(TextFormat("STREAK: %d TAGE", progress.current_streak_days()), px + 14, py, 14, theme.fg);
+            DrawText(TextFormat("Streak: %d days", progress.current_streak_days()), px + 14, py, 14, theme.fg);
             py += 22;
-            DrawText(TextFormat("BEST HEUTE: %s", FormatMs(progress.best_time_today()).c_str()), px + 14, py, 14, theme.fg);
+            DrawText(TextFormat("Best today: %s", FormatMs(progress.best_time_today()).c_str()), px + 14, py, 14, theme.fg);
             py += 22;
-            DrawText(TextFormat("BEST GESAMT: %s", FormatMs(progress.best_time_alltime()).c_str()), px + 14, py, 14, theme.fg);
+            DrawText(TextFormat("Best totally: %s", FormatMs(progress.best_time_alltime()).c_str()), px + 14, py, 14, theme.fg);
             py += 22;
-            DrawText(TextFormat("SOLVES GESAMT: %d", progress.total_solves()), px + 14, py, 14, theme.fg);
+            DrawText(TextFormat("Solves totally: %d", progress.total_solves()), px + 14, py, 14, theme.fg);
             py += 34;
 
-            DrawLine(px + 14, py, px + panelW - 18, py, theme.fgDim);
-            py += 14;
-            DrawText("LETZTE 7 TAGE", px + 14, py, 13, theme.fgDim);
-            py += 22;
+   DrawLine(px + 14, py, px + panelW - 18, py, theme.fgDim);
+py += 14;
+DrawText("STREAK (12 WOCHEN)", px + 14, py, 13, theme.fgDim);
+py += 20;
 
-            auto last7 = progress.last_n_days(7);
-            int barAreaW = panelW - 40;
-            int barW = barAreaW / 7 - 4;
-            int maxSolves = 1;
-            for (auto& [d, s] : last7) if (s > maxSolves) maxSolves = s;
-            int barBaseY = py + 90;
-            for (size_t i = 0; i < last7.size(); ++i) {
-                int solves = last7[i].second;
-                int barH = solves == 0 ? 2 : (int)(80.0f * solves / (float)maxSolves);
-                int bx2 = px + 16 + (int)i * (barW + 4);
-                Color barColor = solves > 0 ? theme.accent : theme.fgDim;
-                DrawRectangle(bx2, barBaseY - barH, barW, barH, barColor);
-                std::string dayLabel = last7[i].first.substr(8, 2);
-                int lw = MeasureText(dayLabel.c_str(), 10);
-                DrawText(dayLabel.c_str(), bx2 + barW / 2 - lw / 2, barBaseY + 6, 10, theme.fgDim);
-            }
-        }
+auto last84 = progress.last_n_days(84);
+i32 maxSolves = 1;
+for (auto& [d, s] : last84) if (s > maxSolves) maxSolves = s;
 
+auto GlyphFor = [&](int solves) -> const char* {
+    if (solves == 0) return ".";
+    float ratio = (float)solves / (float)maxSolves;
+    if (ratio < 0.34f) return ":";
+    if (ratio < 0.67f) return "+";
+    return "#";
+};
+auto ColorFor = [&](int solves) -> Color {
+    if (solves == 0) return theme.fgDim;
+    return theme.accent;
+};
+
+i32 cellSize = 12;
+i32 cellGap = 3;
+i32 gridStartX = px + 14;
+int gridStartY = py;
+std::time_t nowT = std::time(nullptr);
+std::tm nowTm{};
+localtime_r(&nowT, &nowTm);
+int todayWeekday = (nowTm.tm_wday + 6) % 7; 
+for (size_t i = 0; i < last84.size(); ++i) {
+    int daysAgo = static_cast<int>(last84.size() - 1 - i);
+    int weekday = ((todayWeekday - daysAgo) % 7 + 7) % 7; 
+    int columnFromRight = daysAgo / 7;
+    int column = 11 - columnFromRight;
+    if (column < 0) continue;
+
+    int cx = gridStartX + column * (cellSize + cellGap);
+    int cy = gridStartY + weekday * (cellSize + cellGap);
+
+    int solves = last84[i].second;
+    DrawText(GlyphFor(solves), cx, cy, cellSize + 2, ColorFor(solves));
+}
+
+int gridEndY = gridStartY + 7 * (cellSize + cellGap) + 6;
+DrawText("MO", gridStartX - 2, gridStartY, 10, theme.fgDim);
+DrawText("MI", gridStartX - 2, gridStartY + 2 * (cellSize + cellGap), 10, theme.fgDim);
+DrawText("FR", gridStartX - 2, gridStartY + 4 * (cellSize + cellGap), 10, theme.fgDim);
+DrawText("SO", gridStartX - 2, gridStartY + 6 * (cellSize + cellGap), 10, theme.fgDim);
+
+py = gridEndY + 10;
+DrawText("Less", px + 14, py, 10, theme.fgDim);
+const char* legendGlyphs[4] = {".",":","+","#"};
+int legendX = px + 80;
+for (int i = 0; i < 4; ++i) {
+    DrawText(legendGlyphs[i], legendX, py, 12, i == 0 ? theme.fgDim : theme.accent);
+    legendX += 14;
+}
+DrawText("MEHR", legendX + 4, py, 10, theme.fgDim);
+    }
         DrawRectangle(0, GetScreenHeight() - 28, GetScreenWidth(), 28, theme.bg);
         DrawLine(0, GetScreenHeight() - 28, GetScreenWidth(), GetScreenHeight() - 28, theme.fgDim);
         std::string statusLine = cube.IsSolved() ? "STATUS: SOLVED" : "STATUS: UNSOLVED";
@@ -272,4 +304,3 @@ int main() {
     CloseWindow();
     return 0;
 }
-
