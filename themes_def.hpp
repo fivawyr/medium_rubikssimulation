@@ -76,5 +76,5 @@ ThemeSettings :: ThemeSettings() {
     });
 }
 
-void ThemeSettings :: Next() { idx_ = (idx_ + 1) % static_cast<i32>(palettes_.size()); }
-void ThemeSettings :: Prev() { idx_ = (idx_ - 1 + static_cast<i32>(palettes_.size())) % static_cast<int>(palettes_.size()); }
+void ThemeSettings :: next() { idx_ = (idx_ + 1) % static_cast<i32>(palettes_.size()); }
+void ThemeSettings :: prev() { idx_ = (idx_ - 1 + static_cast<i32>(palettes_.size())) % static_cast<int>(palettes_.size()); }

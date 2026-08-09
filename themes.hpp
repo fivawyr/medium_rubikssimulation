@@ -20,8 +20,8 @@ struct ThemePalettes {
 class ThemeSettings {
     public:
         ThemeSettings();
-        void Next();
-        void Prev();
+        void next();
+        void prev();
         const ThemePalettes &Current() {return palettes_[idx_];}
 
     private: 

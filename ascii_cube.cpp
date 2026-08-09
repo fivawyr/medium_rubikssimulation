@@ -53,6 +53,8 @@ void AsciiCubeRenderer :: unload() {
 static FaceletLookup FaceletLookup(i32 x, i32 y, i32 z, i32 dir) {
     switch (dir) {
         case 0: if (x != 1) return {false, {}, 0};
+                    return {true, Face::R, case}
+        case 1: if (x != -1) return {}
 
 
     }
