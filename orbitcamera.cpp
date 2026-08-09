@@ -6,7 +6,7 @@ using namespace std;
 
 
 OrbitCamera :: OrbitCamera() {
-    camera_.target = { 0.0f, 0.0f, 0.0f };
+    camera_.target = { 0.0f, 1.2f, 0.0f };
     camera_.up = { 0.0f, 1.0f, 0.0f };
     camera_.fovy = 45.0f;
     camera_.projection = CAMERA_PERSPECTIVE;
@@ -21,15 +21,17 @@ void OrbitCamera :: update(f32 dt) {
     if (IsKeyDown(KEY_DOWN)) pitch_ -= rotSpeedKeys * dt;
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
         dragging_ = true;
-        lastMouse_ = GetMousePosition();
+        DisableCursor(); 
     }
-    if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) dragging_ = false;
+    if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+        dragging_ = false;
+        EnableCursor();
+    }
+
     if (dragging_)  {
-        Vector2 curr = GetMousePosition();
-        Vector2 delta = { curr.x - lastMouse_.x, curr.y - lastMouse_.y};
-        yaw_ += delta.x * rotSpeedKeys;
-        pitch_ += delta.y * rotSpeedKeys;
-        lastMouse_ = curr;
+        Vector2 delta = GetMouseDelta();
+        yaw_ += delta.x * rotSpeedMouse;
+        pitch_ += delta.y * rotSpeedMouse;
     }
     f32 wheel = GetMouseWheelMove();
     if (wheel != 0.0f) {

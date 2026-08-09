@@ -41,17 +41,17 @@ CubeModel::CubeModel() { Reset(); }
 
 void CubeModel::Reset() {
     for (i32 f = 0; f < 6; ++f)
-        faces_[f].fill(static_cast<Color>(f));
+        faces_[f].fill(static_cast<CubeColor>(f));
     history_.clear();
 }
 
-Color CubeModel::GetFacelet(Face face, i32 sticker) const {
+CubeColor CubeModel::GetFacelet(Face face, i32 sticker) const {
     return faces_[static_cast<i32>(face)][sticker];
 }
 
 void CubeModel::RotateFaceCW(Face f) {
     auto &s = faces_[static_cast<i32>(f)];
-    array<Color, 9> t = s;
+    array<CubeColor, 9> t = s;
     s[0]=t[6]; s[1]=t[3]; s[2]=t[0];
     s[3]=t[7]; s[4]=t[4]; s[5]=t[1];
     s[6]=t[8]; s[7]=t[5]; s[8]=t[2];
@@ -61,8 +61,9 @@ void CubeModel::RotateFaceCCW(Face f) {
     RotateFaceCW(f); RotateFaceCW(f); RotateFaceCW(f);
 }
 
-void CubeModel::CycleEdges(array<Color*, 3> a, std::array<Color*, 3> b, array<Color*, 3> c, std::array<Color*, 3> d) {
-    Color tmp[3] = { *a[0], *a[1], *a[2] };
+void CubeModel::CycleEdges(std::array<CubeColor*, 3> a, std::array<CubeColor*, 3> b,
+                            std::array<CubeColor*, 3> c, std::array<CubeColor*, 3> d){
+    CubeColor tmp[3] = { *a[0], *a[1], *a[2] };
     for (i32 i = 0; i < 3; ++i) *a[i] = *d[i];
     for (i32 i = 0; i < 3; ++i) *d[i] = *c[i];
     for (i32 i = 0; i < 3; ++i) *c[i] = *b[i];
@@ -188,7 +189,7 @@ void CubeModel::ApplyMoveSequence(const vector<Move>& moves) {
 
 bool CubeModel::IsSolved() const {
     for (i32 f = 0; f < 6; ++f) {
-        Color c0 = faces_[f][0];
+        CubeColor c0 = faces_[f][0];
         for (i32 i = 1; i < 9; ++i)
             if (faces_[f][i] != c0) return false;
     }
